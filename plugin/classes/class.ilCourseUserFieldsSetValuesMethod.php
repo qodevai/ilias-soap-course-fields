@@ -40,7 +40,8 @@ class ilCourseUserFieldsSetValuesMethod extends ilCourseUserFieldsMethod
         $obj_id = $this->courseObjId($ref_id);
         $this->requireManageMembers($ref_id);
 
-        if (!ilCourseParticipants::_getInstanceByObjId($obj_id)->isAssigned($user_id)) {
+        // one role lookup for this user; ilCourseParticipants would load every participant of the course
+        if (!ilParticipants::_isParticipant($ref_id, $user_id)) {
             $this->raiseError("User $user_id is not a member of course $ref_id", self::ERR_CLIENT);
         }
 
@@ -66,7 +67,7 @@ class ilCourseUserFieldsSetValuesMethod extends ilCourseUserFieldsMethod
         // ILIAS reports no transaction support for its db types, and ilCourseUserData::update()
         // deletes the old row before it inserts the new one. Keep the old values and try to put
         // them back if a write fails.
-        $previous = ilCourseUserData::_getValuesByObjId($obj_id)[$user_id] ?? [];
+        $previous = $this->storedValues($user_id, array_keys($values));
         $attempted = [];
         try {
             foreach ($values as $field_id => $value) {
@@ -104,5 +105,30 @@ class ilCourseUserFieldsSetValuesMethod extends ilCourseUserFieldsMethod
             );
         }
         return '1';
+    }
+
+    /**
+     * The stored values of one user for the given fields. ilCourseUserData::_getValuesByObjId()
+     * would load the values of every participant of the course.
+     *
+     * @param list<int> $field_ids
+     * @return array<int, string> by field id; a field without a stored row is missing
+     */
+    private function storedValues(int $user_id, array $field_ids): array
+    {
+        global $DIC;
+        if ($field_ids === []) {
+            return [];
+        }
+        $db = $DIC->database();
+        $res = $db->query(
+            'SELECT field_id, value FROM crs_user_data WHERE usr_id = ' . $db->quote($user_id, 'integer')
+            . ' AND ' . $db->in('field_id', $field_ids, false, 'integer')
+        );
+        $stored = [];
+        while ($row = $db->fetchAssoc($res)) {
+            $stored[(int) $row['field_id']] = (string) $row['value'];
+        }
+        return $stored;
     }
 }

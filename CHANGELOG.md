@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - An unexpected error inside a method is logged in the ILIAS log and the caller gets "Internal error", no
   longer the raw exception text with SQL.
+- `setCourseUserFieldValues` no longer loads all participants and all stored values of the course to write the
+  values of one user. It checks the membership with a role lookup and reads only that user's values.
+- `getCourseUserFieldValues` filters the stored values by participant with a key lookup, no longer with a list
+  search per value.
 
 ### Fixed
 - A failed write restores each field on its own and names any field it could not restore. The edit-history
