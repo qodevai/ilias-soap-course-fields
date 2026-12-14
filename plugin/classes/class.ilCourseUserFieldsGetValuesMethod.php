@@ -43,9 +43,11 @@ class ilCourseUserFieldsGetValuesMethod extends ilCourseUserFieldsMethod
         if (ilPrivacySettings::getInstance()->courseConfirmationRequired()) {
             $members = array_intersect($members, ilMemberAgreement::lookupAcceptedAgreements($obj_id));
         }
+        // lookup by key: in_array per stored value is quadratic in the number of participants
+        $is_member = array_flip($members);
         $values = [];
         foreach (ilCourseUserData::_getValuesByObjId($obj_id) as $usr_id => $fields) {
-            if (in_array($usr_id, $members, false)) {
+            if (isset($is_member[(int) $usr_id])) {
                 $values[(int) $usr_id] = array_map('strval', $fields);
             }
         }
