@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- README: install and activation with the ILIAS setup CLI
+  (`php cli/setup.php install --legacy-plugin=CourseUserFields`).
+
 ### Security
 - `setCourseUserFieldValues` rejects values that `ilUtil::stripSlashes()` would change (HTML tags). The
   participants table prints stored values without escaping.
