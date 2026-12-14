@@ -81,6 +81,8 @@ not in the composer classmap, every ILIAS page (not only SOAP) redirects to `err
 1. Copy `plugin/` to `public/Customizing/global/plugins/Services/WebServices/SoapHook/CourseUserFields/`.
 2. `composer dump-autoload` and `php cli/setup.php build` (ILIAS 10 finds plugins through build artifacts), then `php cli/setup.php update`.
 3. Administration > Extending ILIAS > Plugins: install and activate `CourseUserFields`.
+   Or on the command line: `php cli/setup.php install --legacy-plugin=CourseUserFields`. It installs and
+   activates the plugin, and it can run again when the plugin is already installed (checked on ILIAS 10.11).
 
 ## Development
 
