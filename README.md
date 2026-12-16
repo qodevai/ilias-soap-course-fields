@@ -84,6 +84,10 @@ not in the composer classmap, every ILIAS page (not only SOAP) redirects to `err
    Or on the command line: `php cli/setup.php install --legacy-plugin=CourseUserFields`. It installs and
    activates the plugin, and it can run again when the plugin is already installed (checked on ILIAS 10.11).
 
+To update an active plugin, replace the folder and run step 2 again. Step 3 is not needed. The SOAP methods are
+missing from `composer dump-autoload` until `php cli/setup.php update` has finished; the ILIAS pages keep working
+(checked on ILIAS 10.11, from 0.1.0 to 0.2.0).
+
 ## Development
 
 ```

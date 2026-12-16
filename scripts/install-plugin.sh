@@ -20,4 +20,4 @@ docker exec -u www-data "$C" sh -c 'cd /var/www/html && composer du --no-dev'
 # Write the row that the Administration UI writes. The setup CLI can do this too:
 # php cli/setup.php install --legacy-plugin=CourseUserFields (see README, Install).
 docker exec ilias-soap-spike-db-1 mariadb -uilias -pilias ilias -e \
-  "REPLACE INTO il_plugin (plugin_id, last_update_version, active, db_version) VALUES ('cufsoap', '0.1.0', 1, 0)"
+  "REPLACE INTO il_plugin (plugin_id, last_update_version, active, db_version) VALUES ('cufsoap', '0.2.0', 1, 0)"
