@@ -5,9 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Added
 - README: install and activation with the ILIAS setup CLI
-  (`php cli/setup.php install --legacy-plugin=CourseUserFields`).
+  (`php cli/setup.php install --legacy-plugin=CourseUserFields`), and how to update the plugin.
 
 ### Security
 - `setCourseUserFieldValues` rejects values that `ilUtil::stripSlashes()` would change (HTML tags). The
